@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BLADE &amp; CO. — барбершоп в Краснодаре (демо)</title>
+  <meta name="description" content="Демо-сайт барбершопа BLADE & CO.: мужские стрижки и бритьё в центре Краснодара, онлайн-запись.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d0c0b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0c0b'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23c9a063'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="demo-bar">
+    Демо: так может выглядеть сайт вашего барбершопа · <a href="https://t.me/avmapa" target="_blank" rel="noopener">aver.</a>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="BLADE & CO. — наверх">BLADE <span>&amp;</span> CO.</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#services">Услуги</a>
+        <a href="#masters">Мастера</a>
+        <a href="#works">Работы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#booking" class="btn btn--small btn--ghost header__cta">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. Первый экран -->
+    <section class="hero">
+      <picture class="hero__bg">
+        <source media="(min-width: 768px)" srcset="img/hero.jpg">
+        <img src="img/hero-m.jpg" alt="Интерьер барбершопа: кожаные кресла, кирпичные стены, тёплый свет" fetchpriority="high">
+      </picture>
+      <div class="container hero__content">
+        <p class="eyebrow">Барбершоп · Краснодар</p>
+        <h1 class="hero__title">BLADE <span>&amp;</span>&nbsp;CO.</h1>
+        <p class="hero__lead">Мужские стрижки и бритьё в центре Краснодара</p>
+        <div class="hero__rating">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <strong>4.9</strong> на Яндекс Картах
+          <small>демо-данные</small>
+        </div>
+        <a href="#booking" class="btn btn--primary btn--large">Записаться онлайн</a>
+        <ul class="hero__facts">
+          <li><strong>10:00–22:00</strong><span>без выходных</span></li>
+          <li><strong>3 мастера</strong><span>стаж от 5 лет</span></li>
+          <li><strong>от 1000 ₽</strong><span>цены без сюрпризов</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Услуги -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Прайс</p>
+          <h2 class="section__title">Услуги и цены</h2>
+        </div>
+        <ul class="services" id="servicesList"></ul>
+      </div>
+    </section>
+
+    <!-- 3. Мастера -->
+    <section class="section section--alt" id="masters">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Команда</p>
+          <h2 class="section__title">Мастера</h2>
+        </div>
+        <div class="masters" id="mastersList"></div>
+      </div>
+    </section>
+
+    <!-- 4. Работы -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Портфолио</p>
+          <h2 class="section__title">Наши работы</h2>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/work-1.jpg" alt="Классическая стрижка с плавным переходом" loading="lazy" width="700" height="875"></figure>
+          <figure><img src="img/work-2.jpg" alt="Фейд и оформление бороды" loading="lazy" width="700" height="875"></figure>
+          <figure><img src="img/work-3.jpg" alt="Укладка с пробором" loading="lazy" width="700" height="875"></figure>
+          <figure><img src="img/work-4.jpg" alt="Текстурная стрижка" loading="lazy" width="700" height="875"></figure>
+          <figure><img src="img/work-5.jpg" alt="Стрижка ножницами" loading="lazy" width="700" height="875"></figure>
+          <figure><img src="img/work-6.jpg" alt="Фейд на кудрявых волосах" loading="lazy" width="700" height="875"></figure>
+          <figure><img src="img/work-7.jpg" alt="Королевское бритьё опасной бритвой" loading="lazy" width="700" height="875"></figure>
+          <figure><img src="img/work-8.jpg" alt="Моделирование бороды" loading="lazy" width="700" height="875"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Онлайн-запись -->
+    <section class="section section--booking" id="booking">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Онлайн-запись</p>
+          <h2 class="section__title">Запишитесь за минуту</h2>
+          <p class="section__sub">Выберите услугу, мастера и удобное время. Демо: данные никуда не отправляются.</p>
+        </div>
+
+        <div class="booking" id="bookingApp">
+          <ol class="stepper" id="stepper" aria-label="Шаги записи">
+            <li data-step="1"><button type="button"><span>1</span>Услуга</button></li>
+            <li data-step="2"><button type="button"><span>2</span>Мастер</button></li>
+            <li data-step="3"><button type="button"><span>3</span>Дата</button></li>
+            <li data-step="4"><button type="button"><span>4</span>Время</button></li>
+            <li data-step="5"><button type="button"><span>5</span>Контакты</button></li>
+          </ol>
+
+          <div class="booking__body">
+            <div class="booking__panel" id="bookingPanel" tabindex="-1" aria-live="polite"></div>
+            <aside class="booking__summary" id="bookingSummary" aria-label="Ваша запись"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Отзывы -->
+    <section class="section section--alt" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Отзывы</p>
+          <h2 class="section__title">Что говорят гости</h2>
+        </div>
+        <div class="reviews">
+          <article class="review">
+            <div class="review__top"><span class="stars">★★★★★</span><span class="tag">пример отзыва</span></div>
+            <p>«Хожу к Артёму уже полгода. Стрижка держит форму до следующего визита, а запись онлайн занимает минуту — не надо никому звонить».</p>
+            <footer><strong>Дмитрий</strong><span>мужская стрижка</span></footer>
+          </article>
+          <article class="review">
+            <div class="review__top"><span class="stars">★★★★★</span><span class="tag">пример отзыва</span></div>
+            <p>«Королевское бритьё — отдельный ритуал: горячее полотенце, опасная бритва, никакого раздражения. Подарил отцу сертификат, он в восторге».</p>
+            <footer><strong>Сергей</strong><span>королевское бритьё</span></footer>
+          </article>
+          <article class="review">
+            <div class="review__top"><span class="stars">★★★★★</span><span class="tag">пример отзыва</span></div>
+            <p>«Привожу сына, ему 7. Мастер нашёл подход, сын сидел спокойно и вышел довольный. Теперь стрижёмся вдвоём, в соседних креслах».</p>
+            <footer><strong>Алексей</strong><span>детская стрижка</span></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Контакты -->
+    <section class="section" id="contacts">
+      <div class="container contacts">
+        <div class="contacts__info">
+          <div class="section__head">
+            <p class="eyebrow">Контакты</p>
+            <h2 class="section__title">Ждём в гости</h2>
+          </div>
+          <dl class="contacts__list">
+            <div><dt>Адрес</dt><dd>г. Краснодар, ул. Примерная, 1<br><small>адрес-заглушка для демо</small></dd></div>
+            <div><dt>График</dt><dd>Ежедневно, 10:00–22:00<br><small>последняя запись в 21:00</small></dd></div>
+            <div><dt>Телефон</dt><dd><a href="tel:+79000000000">+7 (900) 000-00-00</a><br><small>номер-заглушка</small></dd></div>
+          </dl>
+          <div class="contacts__buttons">
+            <a href="#" class="btn btn--messenger" data-demo="Telegram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg>
+              Telegram
+            </a>
+            <a href="#" class="btn btn--messenger" data-demo="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="map" role="img" aria-label="Место под карту">
+          <svg class="map__lines" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-10 70 L410 40 M-10 160 L410 190 M-10 250 L410 230 M60 -10 L90 310 M190 -10 L170 310 M300 -10 L330 310 M-10 110 Q200 140 410 100" />
+            <path class="map__river" d="M-10 285 Q120 250 210 275 T410 255" />
+          </svg>
+          <div class="map__pin">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          </div>
+          <p class="map__note">Здесь будет Яндекс Карта<br><small>подключается при запуске сайта</small></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Подвал -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo logo--footer">BLADE <span>&amp;</span> CO.</div>
+      <p>Демо-сайт. Сделано <a href="https://t.me/avmapa" target="_blank" rel="noopener">aver.</a> — сайты для барбершопов и мастеров</p>
+    </div>
+  </footer>
+
+  <a href="#booking" class="sticky-cta" id="stickyCta">Записаться</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
