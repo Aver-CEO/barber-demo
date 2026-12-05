@@ -277,6 +277,113 @@ p { margin: 0; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .gallery figure:hover img { transform: scale(1.04); }
 
+/* ---------- Gift certificate ---------- */
+.section--gift { border-top: 1px solid var(--line); }
+.gift [hidden] { display: none; }
+.gift { display: grid; gap: 28px; }
+
+.voucher {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  /* внутренняя гравированная рамка: два жёстких inset-контура, без размытия */
+  box-shadow: inset 0 0 0 7px var(--surface), inset 0 0 0 8px rgba(201, 160, 99, 0.4);
+}
+.voucher__main { padding: 30px 26px 26px; }
+.voucher__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}
+.voucher__brand span { color: var(--accent); font-style: italic; font-weight: 500; }
+.voucher__kind { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.voucher__value {
+  margin: 26px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(68px, 21vw, 116px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.voucher__value small { font-size: 0.42em; margin-left: 0.18em; font-weight: 500; }
+.voucher__note { font-size: 14px; color: var(--muted); }
+
+.voucher__stub {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 18px 26px 24px;
+  border-top: 1px dashed var(--accent);
+}
+/* вырезы на линии отрыва */
+.voucher__stub::before,
+.voucher__stub::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+}
+.voucher__stub::before { left: -13px; }
+.voucher__stub::after { right: -13px; }
+.voucher__serial { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.voucher__valid { font-size: 12.5px; line-height: 1.35; color: var(--muted); text-align: right; }
+
+.denoms {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.denoms legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.denom { position: relative; cursor: pointer; }
+.denom input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.denom span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  font-weight: 700;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.denom:hover span { border-color: var(--accent); }
+.denom input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.denom input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.gift__done {
+  padding: 26px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  outline: none;
+}
+.gift__done-title { font-family: var(--font-display); font-size: 26px; line-height: 1.2; }
+.gift__done-text { margin: 10px 0 22px; color: var(--muted); }
+.nowrap { white-space: nowrap; }
+.gift__done .form__note { margin-top: 14px; }
+
+.booking__integr { margin-top: 8px; font-size: 12.5px; color: var(--dim); max-width: 52ch; }
+
 /* ---------- Booking ---------- */
 .section--booking {
   background:
@@ -663,6 +770,22 @@ p { margin: 0; }
   .masters { gap: 24px; }
   .master__body { padding: 24px; }
   .master__name { font-size: 26px; }
+
+  .gift { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .voucher { grid-template-columns: 1fr 150px; }
+  .voucher__main { padding: 40px 40px 36px; }
+  .voucher__stub {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 40px 24px 36px;
+    border-top: 0;
+    border-left: 1px dashed var(--accent);
+  }
+  .voucher__stub::before { top: -13px; left: -12px; right: auto; }
+  .voucher__stub::after { top: auto; bottom: -13px; left: -12px; right: auto; }
+  .voucher__valid { text-align: left; }
+  .voucher__value { font-size: 92px; }
 
   .booking__body { grid-template-columns: 1fr 320px; }
   .booking__panel { padding: 40px; min-height: 460px; }

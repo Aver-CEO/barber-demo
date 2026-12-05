@@ -101,6 +101,62 @@
       </div>
     </section>
 
+    <!-- 4а. Подарочный сертификат -->
+    <section class="section section--gift" id="gift">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Подарок</p>
+          <h2 class="section__title">Подарочный сертификат</h2>
+          <p class="section__sub">Можно потратить на любую услугу у любого мастера. Действует 12 месяцев.</p>
+        </div>
+
+        <div class="gift">
+          <div class="voucher" aria-label="Подарочный сертификат BLADE & CO.">
+            <div class="voucher__main">
+              <p class="voucher__brand">BLADE <span>&amp;</span> CO.</p>
+              <p class="voucher__kind">Подарочный сертификат</p>
+              <p class="voucher__value"><span id="giftAmount">3 000</span><small>₽</small></p>
+              <p class="voucher__note">На стрижку, бритьё или уход за бородой</p>
+            </div>
+            <div class="voucher__stub">
+              <p class="voucher__serial">№ <span id="giftSerial">0427</span></p>
+              <p class="voucher__valid">Действует<br>12 месяцев</p>
+            </div>
+          </div>
+
+          <div class="gift__side">
+            <form class="form gift__form" id="giftForm" novalidate>
+              <fieldset class="denoms">
+                <legend>Номинал</legend>
+                <label class="denom"><input type="radio" name="giftValue" value="1500"><span>1 500 ₽</span></label>
+                <label class="denom"><input type="radio" name="giftValue" value="3000" checked><span>3 000 ₽</span></label>
+                <label class="denom"><input type="radio" name="giftValue" value="5000"><span>5 000 ₽</span></label>
+              </fieldset>
+              <div class="field" id="giftFieldName">
+                <label for="giftName">Имя</label>
+                <input id="giftName" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="40">
+                <p class="field__error">Введите имя</p>
+              </div>
+              <div class="field" id="giftFieldPhone">
+                <label for="giftPhone">Телефон</label>
+                <input id="giftPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+                <p class="field__error">Введите номер полностью: 10 цифр после +7</p>
+              </div>
+              <button type="submit" class="btn btn--primary btn--block">Заказать сертификат</button>
+              <p class="form__note">Демо-сайт: данные никуда не отправляются.</p>
+            </form>
+
+            <div class="gift__done" id="giftDone" tabindex="-1" hidden>
+              <p class="gift__done-title">Заявка принята, мы свяжемся с вами</p>
+              <p class="gift__done-text" id="giftDoneText"></p>
+              <button type="button" class="btn btn--ghost" id="giftAgain">Заказать ещё один</button>
+              <p class="form__note">Это демо: заявка никуда не отправлена.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. Онлайн-запись -->
     <section class="section section--booking" id="booking">
       <div class="container">
@@ -108,6 +164,7 @@
           <p class="eyebrow">Онлайн-запись</p>
           <h2 class="section__title">Запишитесь за минуту</h2>
           <p class="section__sub">Выберите услугу, мастера и удобное время. Демо: данные никуда не отправляются.</p>
+          <p class="booking__integr">Если у вас уже есть DIKIDI или YCLIENTS, кнопка записи ведёт в вашу систему.</p>
         </div>
 
         <div class="booking" id="bookingApp">

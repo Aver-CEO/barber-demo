@@ -387,11 +387,8 @@
     if (p) state.phone = p.value;
   }
 
-  function bindForm() {
-    var form = $("#contactForm");
-    var name = $("#inpName");
-    var phone = $("#inpPhone");
-
+  // Маска телефона +7 (___) ___-__-__, общая для записи и сертификата
+  function attachPhoneMask(phone, field) {
     phone.addEventListener("focus", function () { if (!phone.value) phone.value = "+7 "; });
     phone.addEventListener("blur", function () { if (phoneDigits(phone.value) <= 1) phone.value = ""; });
     var prevDigits = phoneDigits(phone.value);
@@ -402,8 +399,16 @@
       else if (d.length > 11 && d[0] === "7" && d[1] === "7") d = "7" + d.slice(2);
       phone.value = d.length ? formatPhone(d) : "";
       prevDigits = phoneDigits(phone.value);
-      $("#fieldPhone").classList.remove("has-error");
+      field.classList.remove("has-error");
     });
+  }
+
+  function bindForm() {
+    var form = $("#contactForm");
+    var name = $("#inpName");
+    var phone = $("#inpPhone");
+
+    attachPhoneMask(phone, $("#fieldPhone"));
     name.addEventListener("input", function () { $("#fieldName").classList.remove("has-error"); });
 
     form.addEventListener("submit", function (e) {
@@ -472,6 +477,50 @@
     io.observe($("#booking"));
     io.observe($(".hero__content .btn--primary"));
   }
+
+  // ---------- Подарочный сертификат ----------
+  (function initGift() {
+    var form = $("#giftForm");
+    if (!form) return;
+    var amountEl = $("#giftAmount");
+    var name = $("#giftName");
+    var phone = $("#giftPhone");
+    var done = $("#giftDone");
+    var serial = $("#giftSerial");
+
+    function selected() { return $("input[name=giftValue]:checked", form).value; }
+    function showAmount() { amountEl.textContent = Number(selected()).toLocaleString("ru-RU").replace(/ | /g, " "); }
+
+    $all("input[name=giftValue]", form).forEach(function (r) { r.addEventListener("change", showAmount); });
+    attachPhoneMask(phone, $("#giftFieldPhone"));
+    name.addEventListener("input", function () { $("#giftFieldName").classList.remove("has-error"); });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var okName = name.value.trim().length >= 2;
+      var okPhone = phoneDigits(phone.value) === 11;
+      $("#giftFieldName").classList.toggle("has-error", !okName);
+      $("#giftFieldPhone").classList.toggle("has-error", !okPhone);
+      if (!okName) { name.focus(); return; }
+      if (!okPhone) { phone.focus(); return; }
+      $("#giftDoneText").innerHTML = esc(name.value.trim()) + ", сертификат на " + price(Number(selected())) +
+        ' оформим и позвоним по номеру <span class="nowrap">' + esc(phone.value) + "</span>.";
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
+
+    $("#giftAgain").addEventListener("click", function () {
+      form.reset();
+      showAmount();
+      serial.textContent = String(Math.floor(1000 + Math.random() * 9000));
+      done.hidden = true;
+      form.hidden = false;
+      name.focus();
+    });
+
+    showAmount();
+  })();
 
   // ---------- Старт ----------
   renderServices();
