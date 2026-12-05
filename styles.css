@@ -138,6 +138,7 @@ p { margin: 0; }
   align-items: flex-end;
   overflow: hidden;
   isolation: isolate;
+  border-bottom: 1px solid var(--line-strong);
 }
 .hero__bg { position: absolute; inset: 0; z-index: -1; }
 .hero__bg img { width: 100%; height: 100%; object-fit: cover; }
@@ -146,8 +147,7 @@ p { margin: 0; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(13,12,11,.55) 0%, rgba(13,12,11,.35) 30%, rgba(13,12,11,.88) 68%, var(--bg) 100%);
+  background: rgba(13, 12, 11, 0.7);
 }
 .hero__content { padding-top: 64px; padding-bottom: 40px; }
 .eyebrow {
@@ -386,9 +386,7 @@ p { margin: 0; }
 
 /* ---------- Booking ---------- */
 .section--booking {
-  background:
-    radial-gradient(120% 60% at 50% 0%, rgba(201,160,99,.10), transparent 60%),
-    var(--bg-2);
+  background: var(--bg-2);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -650,7 +648,6 @@ p { margin: 0; }
   display: grid; place-items: center;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 10px rgba(201,160,99,.15), 0 0 0 22px rgba(201,160,99,.07);
 }
 .map__pin svg { width: 28px; height: 28px; fill: var(--accent-ink); }
 .map__note {
@@ -681,7 +678,7 @@ p { margin: 0; }
   font-weight: 800;
   font-size: 16px;
   text-decoration: none;
-  box-shadow: 0 10px 30px rgba(0,0,0,.55);
+  border: 1px solid var(--bg);
   transition: transform .25s ease, opacity .25s ease;
 }
 .sticky-cta.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
@@ -713,9 +710,7 @@ p { margin: 0; }
   .header .header__cta { display: inline-flex; }
   .hero { min-height: min(820px, calc(100vh - var(--header-h) - 32px)); align-items: center; }
   .hero::after {
-    background:
-      linear-gradient(90deg, rgba(13,12,11,.92) 0%, rgba(13,12,11,.7) 45%, rgba(13,12,11,.25) 100%),
-      linear-gradient(180deg, transparent 70%, var(--bg) 100%);
+    background: rgba(13, 12, 11, 0.72);
   }
   .hero__content { padding-top: 90px; padding-bottom: 90px; }
   .btn--large { width: auto; }
